@@ -2,7 +2,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import { Search, Lock } from "lucide-react";
 import BookCard from "@/components/books/BookCard";
 import EmptyState from "@/components/books/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -12,7 +12,10 @@ export default function Home() {
 
   const { data: books = [], isLoading } = useQuery({
     queryKey: ["books"],
-    queryFn: () => base44.entities.Book.list("-created_date"),
+    queryFn: async () => {
+      const user = await base44.auth.me();
+      return base44.entities.Book.filter({ created_by: user.email }, "-created_date");
+    },
   });
 
   const filtered = books.filter((b) =>
@@ -24,11 +27,17 @@ export default function Home() {
   return (
     <div className="space-y-8">
       <div className="space-y-1">
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
-          Mis libros encuadernados
-        </h1>
+        <div className="flex items-center gap-2">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
+            Mis libros encuadernados
+          </h1>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
+            <Lock className="h-3.5 w-3.5" />
+            Privado
+          </div>
+        </div>
         <p className="text-muted-foreground text-sm">
-          Tu registro de proyectos artesanales
+          Tu registro de proyectos artesanales — solo visible para ti
         </p>
       </div>
 

@@ -2,8 +2,14 @@ import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, Calendar, Ruler } from "lucide-react";
+import { BookOpen, Calendar, Ruler, Lock } from "lucide-react";
 import { motion } from "framer-motion";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const statusStyles = {
   "en proceso": "bg-accent text-accent-foreground",
@@ -42,11 +48,25 @@ export default function BookCard({ book, index }) {
             <h3 className="font-heading font-semibold text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors">
               {book.title}
             </h3>
-            {book.status && (
-              <Badge variant="secondary" className={`text-xs shrink-0 ${statusStyles[book.status] || ""}`}>
-                {book.status}
-              </Badge>
-            )}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="flex items-center justify-center h-6 w-6 rounded-full bg-primary/10">
+                      <Lock className="h-3 w-3 text-primary" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent side="left" className="text-xs">
+                    Solo visible para ti
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+              {book.status && (
+                <Badge variant="secondary" className={`text-xs ${statusStyles[book.status] || ""}`}>
+                  {book.status}
+                </Badge>
+              )}
+            </div>
           </div>
 
           {book.author && (
