@@ -11,6 +11,7 @@ import CoverUploader from "@/components/books/CoverUploader";
 import BookSpecsForm from "@/components/books/BookSpecsForm";
 import DesignSpecsForm from "@/components/books/DesignSpecsForm";
 import ReflectionForm from "@/components/books/ReflectionForm";
+import MaterialSelector from "@/components/materials/MaterialSelector";
 
 const STATUS_OPTIONS = ["en proceso", "terminado", "entregado"];
 
@@ -94,6 +95,16 @@ export default function BookEdit() {
 
       <Separator />
       <ReflectionForm data={data} onChange={handleChange} />
+
+      <Separator />
+      <MaterialSelector
+        materialsUsed={data.materials_used || []}
+        onMaterialsChange={(materials) => {
+          const totalCost = materials.reduce((sum, m) => sum + (m.total_cost || 0), 0);
+          handleChange("materials_used", materials);
+          handleChange("total_material_cost", totalCost);
+        }}
+      />
 
       <Separator />
       <FormField label="Notas generales" name="notes" value={data.notes} onChange={handleChange} type="textarea" placeholder="Cualquier otra observación del proyecto..." rows={3} />

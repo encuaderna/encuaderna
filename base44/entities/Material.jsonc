@@ -1,0 +1,74 @@
+{
+  "name": "Material",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre del material"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "papel",
+        "hilo",
+        "adhesivo",
+        "cuero",
+        "tela",
+        "decorativo",
+        "otro"
+      ],
+      "description": "Categor\u00eda del material"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n detallada (ej: tama\u00f1o, color, grosor)"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "pieza",
+        "metro",
+        "kg",
+        "g",
+        "ml",
+        "rollo",
+        "bobina",
+        "hoja",
+        "paquete"
+      ],
+      "description": "Unidad de medida"
+    },
+    "cost_per_unit": {
+      "type": "number",
+      "description": "Costo por unidad"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD",
+      "description": "Moneda"
+    },
+    "stock_quantity": {
+      "type": "number",
+      "default": 0,
+      "description": "Cantidad disponible en inventario"
+    },
+    "supplier": {
+      "type": "string",
+      "description": "Proveedor"
+    },
+    "color": {
+      "type": "string",
+      "description": "Color del material (si aplica)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas adicionales (ej: propiedades, recomendaciones)"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "unit",
+    "cost_per_unit"
+  ]
+}

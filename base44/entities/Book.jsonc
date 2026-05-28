@@ -126,6 +126,36 @@
       "type": "string",
       "description": "Notas generales del proyecto"
     },
+    "materials_used": {
+      "type": "array",
+      "description": "Materiales utilizados en el proyecto",
+      "items": {
+        "type": "object",
+        "properties": {
+          "material_id": {
+            "type": "string",
+            "description": "ID del material"
+          },
+          "quantity_used": {
+            "type": "number",
+            "description": "Cantidad utilizada"
+          },
+          "unit_cost": {
+            "type": "number",
+            "description": "Costo por unidad al momento del uso"
+          },
+          "total_cost": {
+            "type": "number",
+            "description": "Costo total de este material en el proyecto"
+          }
+        }
+      }
+    },
+    "total_material_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Costo total de materiales del proyecto"
+    },
     "reflection_learned": {
       "type": "string",
       "description": "\u00bfQu\u00e9 aprend\u00ed en este proyecto?"

@@ -13,6 +13,7 @@ import { ArrowLeft, BookOpen, Palette, Lightbulb, Pencil, Trash2, Loader2 } from
 import SectionHeading from "@/components/books/SectionHeading";
 import DetailSection from "@/components/books/DetailSection";
 import ReflectionCard from "@/components/books/ReflectionCard";
+import MaterialsDisplay from "@/components/books/MaterialsDisplay";
 
 export default function BookDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -66,6 +67,7 @@ export default function BookDetail() {
   const hasBookSpecs = book.binding_type || book.page_count || book.paper_type || book.cover_material || book.thread_type;
   const hasDesignSpecs = book.heading_font || book.body_font || book.font_size_body || book.margins || book.printing_method;
   const hasReflections = book.reflection_learned || book.reflection_well_done || book.reflection_improve || book.reflection_next_time;
+  const hasMaterials = book.materials_used && book.materials_used.length > 0;
 
   return (
     <div className="max-w-2xl mx-auto space-y-8 pb-12">
@@ -139,6 +141,14 @@ export default function BookDetail() {
               <DetailSection label="Adhesivo" value={book.adhesive_type} />
             </dl>
           </section>
+        </>
+      )}
+
+      {/* Materials */}
+      {hasMaterials && (
+        <>
+          <Separator />
+          <MaterialsDisplay materials={book.materials_used} totalCost={book.total_material_cost} />
         </>
       )}
 

@@ -18,6 +18,11 @@ export default function AppHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <Link to="/materials" aria-label="Ir a inventario de materiales">
+            <Button variant="outline" size="sm" className="hidden sm:inline-flex gap-1.5 font-body">
+              <span>Materiales</span>
+            </Button>
+          </Link>
           <Link to="/books/new">
             <Button size="sm" className="gap-1.5 font-body">
               <Plus className="h-4 w-4" />
