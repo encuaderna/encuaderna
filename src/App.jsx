@@ -6,11 +6,13 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ProtectedRoute from '@/components/ProtectedRoute';
+import useAppPreferences from '@/hooks/useAppPreferences';
 
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
+import Welcome from '@/pages/Welcome';
 
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
@@ -22,8 +24,9 @@ import Statistics from '@/pages/Statistics';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const { prefs, isLoading: isLoadingPrefs } = useAppPreferences();
 
-  if (isLoadingPublicSettings || isLoadingAuth) {
+  if (isLoadingPublicSettings || isLoadingAuth || isLoadingPrefs) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-background">
         <div className="w-8 h-8 border-4 border-muted border-t-primary rounded-full animate-spin"></div>
@@ -38,6 +41,11 @@ const AuthenticatedApp = () => {
       navigateToLogin();
       return null;
     }
+  }
+
+  // Show welcome page on first visit
+  if (!prefs.welcomeShown) {
+    return <Welcome />;
   }
 
   return (

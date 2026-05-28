@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { BookOpen, Plus, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "./ThemeToggle";
+import AccessibilityControls from "./AccessibilityControls";
 
 export default function AppHeader() {
   return (
@@ -17,6 +18,7 @@ export default function AppHeader() {
         </Link>
 
         <div className="flex items-center gap-2">
+          <AccessibilityControls />
           <ThemeToggle />
           <Link to="/statistics" aria-label="Ver resumen de productividad">
             <Button variant="outline" size="sm" className="hidden sm:inline-flex gap-1.5 font-body">
