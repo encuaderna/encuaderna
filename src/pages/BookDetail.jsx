@@ -14,6 +14,7 @@ import SectionHeading from "@/components/books/SectionHeading";
 import DetailSection from "@/components/books/DetailSection";
 import ReflectionCard from "@/components/books/ReflectionCard";
 import MaterialsDisplay from "@/components/books/MaterialsDisplay";
+import PDFGenerator from "@/components/books/PDFGenerator";
 
 export default function BookDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -75,7 +76,8 @@ export default function BookDetail() {
         <Button variant="ghost" size="icon" onClick={() => navigate("/")} aria-label="Volver" className="rounded-full">
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
+          <PDFGenerator book={book} />
           <Button variant="outline" size="sm" onClick={() => navigate(`/books/${bookId}/edit`)} className="gap-1.5">
             <Pencil className="h-3.5 w-3.5" /> Editar
           </Button>
