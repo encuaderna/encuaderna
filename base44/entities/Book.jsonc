@@ -1,0 +1,159 @@
+{
+  "name": "Book",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo del libro"
+    },
+    "author": {
+      "type": "string",
+      "description": "Autor o destinatario"
+    },
+    "date_completed": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de finalizaci\u00f3n"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "URL de la imagen de portada"
+    },
+    "binding_type": {
+      "type": "string",
+      "enum": [
+        "cosido japon\u00e9s",
+        "cosido copto",
+        "cosido franc\u00e9s",
+        "cosido belga",
+        "cosido largo",
+        "encuadernaci\u00f3n de tapa dura",
+        "encuadernaci\u00f3n de tapa blanda",
+        "acorde\u00f3n",
+        "canutillo",
+        "grapa",
+        "otro"
+      ],
+      "description": "Tipo de encuadernaci\u00f3n"
+    },
+    "book_width_cm": {
+      "type": "number",
+      "description": "Ancho del libro en cm"
+    },
+    "book_height_cm": {
+      "type": "number",
+      "description": "Alto del libro en cm"
+    },
+    "spine_width_cm": {
+      "type": "number",
+      "description": "Ancho del lomo en cm"
+    },
+    "page_count": {
+      "type": "number",
+      "description": "N\u00famero de p\u00e1ginas"
+    },
+    "paper_type": {
+      "type": "string",
+      "description": "Tipo de papel (ej: bond 90g, couch\u00e9 150g, kraft)"
+    },
+    "paper_grain": {
+      "type": "string",
+      "enum": [
+        "fibra larga",
+        "fibra corta",
+        "sin definir"
+      ],
+      "description": "Direcci\u00f3n de la fibra del papel"
+    },
+    "cover_material": {
+      "type": "string",
+      "description": "Material de la cubierta (ej: tela, cuero, papel decorativo)"
+    },
+    "thread_type": {
+      "type": "string",
+      "description": "Tipo de hilo usado"
+    },
+    "thread_color": {
+      "type": "string",
+      "description": "Color del hilo"
+    },
+    "adhesive_type": {
+      "type": "string",
+      "description": "Tipo de adhesivo (ej: PVA, cola de contacto)"
+    },
+    "heading_font": {
+      "type": "string",
+      "description": "Fuente de t\u00edtulos"
+    },
+    "body_font": {
+      "type": "string",
+      "description": "Fuente del cuerpo de texto"
+    },
+    "font_size_body": {
+      "type": "string",
+      "description": "Tama\u00f1o de fuente del cuerpo (ej: 11pt)"
+    },
+    "line_spacing": {
+      "type": "string",
+      "description": "Interlineado (ej: 1.5, doble)"
+    },
+    "margins": {
+      "type": "string",
+      "description": "M\u00e1rgenes (ej: sup 2cm, inf 2.5cm, int 3cm, ext 2cm)"
+    },
+    "color_palette": {
+      "type": "string",
+      "description": "Paleta de colores usada en el dise\u00f1o"
+    },
+    "decorative_elements": {
+      "type": "string",
+      "description": "Elementos decorativos (ej: capitulares, vi\u00f1etas, guardas)"
+    },
+    "printing_method": {
+      "type": "string",
+      "enum": [
+        "impresi\u00f3n l\u00e1ser",
+        "impresi\u00f3n inkjet",
+        "letterpress",
+        "serigraf\u00eda",
+        "estampado en caliente",
+        "manuscrito",
+        "otro"
+      ],
+      "description": "M\u00e9todo de impresi\u00f3n"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notas generales del proyecto"
+    },
+    "reflection_learned": {
+      "type": "string",
+      "description": "\u00bfQu\u00e9 aprend\u00ed en este proyecto?"
+    },
+    "reflection_well_done": {
+      "type": "string",
+      "description": "\u00bfQu\u00e9 me qued\u00f3 bien?"
+    },
+    "reflection_improve": {
+      "type": "string",
+      "description": "\u00bfQu\u00e9 podr\u00eda mejorar?"
+    },
+    "reflection_next_time": {
+      "type": "string",
+      "description": "\u00bfQu\u00e9 har\u00eda diferente la pr\u00f3xima vez?"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "en proceso",
+        "terminado",
+        "entregado"
+      ],
+      "default": "en proceso",
+      "description": "Estado del proyecto"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}
