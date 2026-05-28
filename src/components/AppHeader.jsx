@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookOpen, Plus } from "lucide-react";
+import { BookOpen, Plus, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "./ThemeToggle";
 
@@ -18,6 +18,12 @@ export default function AppHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <Link to="/statistics" aria-label="Ver resumen de productividad">
+            <Button variant="outline" size="sm" className="hidden sm:inline-flex gap-1.5 font-body">
+              <BarChart3 className="h-4 w-4" />
+              <span>Resumen</span>
+            </Button>
+          </Link>
           <Link to="/materials" aria-label="Ir a inventario de materiales">
             <Button variant="outline" size="sm" className="hidden sm:inline-flex gap-1.5 font-body">
               <span>Materiales</span>

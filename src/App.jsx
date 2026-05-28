@@ -18,6 +18,7 @@ import BookForm from '@/pages/BookForm';
 import BookDetail from '@/pages/BookDetail';
 import BookEdit from '@/pages/BookEdit';
 import Materials from '@/pages/Materials';
+import Statistics from '@/pages/Statistics';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -49,6 +50,7 @@ const AuthenticatedApp = () => {
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/statistics" element={<Statistics />} />
           <Route path="/books/new" element={<BookForm />} />
           <Route path="/books/:id" element={<BookDetail />} />
           <Route path="/books/:id/edit" element={<BookEdit />} />
