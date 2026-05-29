@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, Calendar, Ruler, Lock } from "lucide-react";
+import { BookOpen, Calendar, Ruler, Lock, AlertTriangle, Clock } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   Tooltip,
@@ -10,6 +10,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { getDeadlineUrgency } from "@/lib/deadlineUtils";
 
 const statusStyles = {
   "en proceso": "bg-accent text-accent-foreground",
@@ -18,6 +19,8 @@ const statusStyles = {
 };
 
 export default function BookCard({ book, index }) {
+  const urgency = getDeadlineUrgency(book);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -29,19 +32,36 @@ export default function BookCard({ book, index }) {
         className="block group rounded-xl border border-border/70 bg-card hover:border-primary/30 hover:shadow-md transition-all duration-300 overflow-hidden"
         aria-label={`Ver detalles de ${book.title}`}
       >
-        {book.cover_image ? (
-          <div className="aspect-[3/2] overflow-hidden bg-muted">
-            <img
-              src={book.cover_image}
-              alt={`Portada de ${book.title}`}
-              className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-            />
-          </div>
-        ) : (
-          <div className="aspect-[3/2] bg-muted/50 flex items-center justify-center">
-            <BookOpen className="h-10 w-10 text-muted-foreground/30" />
-          </div>
-        )}
+        <div className="relative">
+          {book.cover_image ? (
+            <div className="aspect-[3/2] overflow-hidden bg-muted">
+              <img
+                src={book.cover_image}
+                alt={`Portada de ${book.title}`}
+                className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+              />
+            </div>
+          ) : (
+            <div className="aspect-[3/2] bg-muted/50 flex items-center justify-center">
+              <BookOpen className="h-10 w-10 text-muted-foreground/30" />
+            </div>
+          )}
+          {urgency && (
+            <div className={`absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold
+              ${urgency.level === "overdue"
+                ? "bg-destructive text-destructive-foreground"
+                : urgency.level === "urgent"
+                ? "bg-orange-500 text-white"
+                : "bg-yellow-400 text-yellow-900"
+              }`}>
+              {urgency.level === "overdue"
+                ? <AlertTriangle className="h-3 w-3" />
+                : <Clock className="h-3 w-3" />
+              }
+              {urgency.level === "overdue" ? "Vencido" : urgency.daysLeft === 0 ? "Hoy" : urgency.label}
+            </div>
+          )}
+        </div>
 
         <div className="p-4 space-y-2.5">
           <div className="flex items-start justify-between gap-2">

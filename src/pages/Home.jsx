@@ -2,10 +2,12 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
-import { Search, Lock } from "lucide-react";
+import { Search, Lock, Bell } from "lucide-react";
 import BookCard from "@/components/books/BookCard";
 import EmptyState from "@/components/books/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
+import DeadlineAlerts from "@/components/books/DeadlineAlerts";
+import { getDeadlineUrgency } from "@/lib/deadlineUtils";
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -40,6 +42,16 @@ export default function Home() {
           Tu registro de proyectos artesanales — solo visible para ti
         </p>
       </div>
+
+      {!isLoading && books.some((b) => getDeadlineUrgency(b)) && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            <Bell className="h-4 w-4" />
+            Fechas próximas o vencidas
+          </div>
+          <DeadlineAlerts books={books} />
+        </div>
+      )}
 
       {!isLoading && books.length > 0 && (
         <div className="relative max-w-sm">
