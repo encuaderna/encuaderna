@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import AppHeader from "./AppHeader";
+import AppFooter from "./AppFooter";
 import useAppPreferences from "@/hooks/useAppPreferences";
 
 export default function Layout() {
@@ -13,11 +14,12 @@ export default function Layout() {
   };
 
   return (
-    <div className="min-h-screen bg-background font-body" style={layoutStyle}>
+    <div className="min-h-screen bg-background font-body flex flex-col" style={layoutStyle}>
       <AppHeader />
-      <main className={`max-w-5xl mx-auto px-4 sm:px-6 py-8 ${focusMode ? 'opacity-95' : ''}`}>
+      <main className={`max-w-5xl mx-auto px-4 sm:px-6 py-8 flex-1 ${focusMode ? 'opacity-95' : ''}`}>
         <Outlet />
       </main>
+      <AppFooter />
     </div>
   );
 }
