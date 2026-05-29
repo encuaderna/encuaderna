@@ -1,0 +1,91 @@
+{
+  "name": "Technique",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre de la t\u00e9cnica"
+    },
+    "binding_type": {
+      "type": "string",
+      "enum": [
+        "cosido japon\u00e9s",
+        "cosido copto",
+        "cosido franc\u00e9s",
+        "cosido belga",
+        "cosido largo",
+        "encuadernaci\u00f3n de tapa dura",
+        "encuadernaci\u00f3n de tapa blanda",
+        "acorde\u00f3n",
+        "canutillo",
+        "grapa",
+        "otro"
+      ],
+      "description": "Tipo de encuadernaci\u00f3n asociado"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "principiante",
+        "intermedio",
+        "avanzado"
+      ],
+      "description": "Nivel de dificultad"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n general de la t\u00e9cnica"
+    },
+    "materials_needed": {
+      "type": "string",
+      "description": "Materiales necesarios"
+    },
+    "steps": {
+      "type": "array",
+      "description": "Pasos de la t\u00e9cnica",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tips": {
+      "type": "string",
+      "description": "Consejos y trucos personales"
+    },
+    "references": {
+      "type": "string",
+      "description": "Libros, videos o recursos de referencia"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Imagen ilustrativa"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

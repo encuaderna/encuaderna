@@ -21,6 +21,7 @@ import BookDetail from '@/pages/BookDetail';
 import BookEdit from '@/pages/BookEdit';
 import Materials from '@/pages/Materials';
 import Statistics from '@/pages/Statistics';
+import Techniques from '@/pages/Techniques';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -63,6 +64,7 @@ const AuthenticatedApp = () => {
           <Route path="/books/:id" element={<BookDetail />} />
           <Route path="/books/:id/edit" element={<BookEdit />} />
           <Route path="/materials" element={<Materials />} />
+          <Route path="/techniques" element={<Techniques />} />
         </Route>
       </Route>
       

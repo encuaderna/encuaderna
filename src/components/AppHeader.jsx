@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookOpen, Plus, BarChart3 } from "lucide-react";
+import { BookOpen, Plus, BarChart3, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "./ThemeToggle";
 import AccessibilityControls from "./AccessibilityControls";
@@ -24,6 +24,12 @@ export default function AppHeader() {
             <Button variant="outline" size="sm" className="hidden sm:inline-flex gap-1.5 font-body">
               <BarChart3 className="h-4 w-4" />
               <span>Resumen</span>
+            </Button>
+          </Link>
+          <Link to="/techniques" aria-label="Ir a biblioteca de técnicas">
+            <Button variant="outline" size="sm" className="hidden sm:inline-flex gap-1.5 font-body">
+              <GraduationCap className="h-4 w-4" />
+              <span>Técnicas</span>
             </Button>
           </Link>
           <Link to="/materials" aria-label="Ir a inventario de materiales">
