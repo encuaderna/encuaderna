@@ -12,7 +12,7 @@ export default function Welcome() {
   const features = [
     {
       icon: Type,
-      title: "Fuente dislexia-friendly",
+      title: "Fuente para dislexia",
       description: "Activa OpenDyslexic para una lectura más cómoda",
     },
     {

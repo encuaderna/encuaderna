@@ -66,7 +66,7 @@ export default function AccessibilityControls() {
         >
           <Type className="h-4 w-4" />
           <div className="flex-1">
-            <div>Fuente dislexia-friendly</div>
+            <div>Fuente para dislexia</div>
             <div className="text-xs text-muted-foreground">Alt + D</div>
           </div>
         </DropdownMenuCheckboxItem>
