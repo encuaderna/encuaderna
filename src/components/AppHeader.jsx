@@ -13,7 +13,7 @@ export default function AppHeader() {
             <BookOpen className="h-5 w-5 text-primary" />
           </div>
           <span className="font-heading text-lg font-semibold tracking-tight hidden sm:inline">
-            Cuaderno del Encuadernador
+            Bitácora de encuadernación
           </span>
         </Link>
 
