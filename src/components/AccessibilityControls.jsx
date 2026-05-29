@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -8,23 +8,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
-import { Accessibility, Type, Focus, Eye, Moon, Sun } from "lucide-react";
+import { Accessibility, Type, Focus, Eye } from "lucide-react";
 import useAppPreferences from "@/hooks/useAppPreferences";
 
 export default function AccessibilityControls() {
   const { prefs, toggle, update } = useAppPreferences();
   const { dyslexicFont, focusMode, highContrast, textScale } = prefs;
-
-  const [dark, setDark] = useState(() =>
-    typeof window !== "undefined" && document.documentElement.classList.contains("dark")
-  );
-
-  const toggleDark = () => {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-  };
 
   // Register keyboard shortcuts
   useEffect(() => {
@@ -54,16 +43,11 @@ export default function AccessibilityControls() {
         e.preventDefault();
         update("textScale", Math.max(textScale - 0.1, 0.8));
       }
-      // Alt + T: Toggle dark mode
-      if (e.altKey && e.key.toLowerCase() === "t") {
-        e.preventDefault();
-        toggleDark();
-      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggle, update, textScale, dark]);
+  }, [toggle, update, textScale]);
 
   return (
     <DropdownMenu>
@@ -73,24 +57,6 @@ export default function AccessibilityControls() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-
-        {/* Modo oscuro */}
-        <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
-          APARIENCIA
-        </DropdownMenuLabel>
-        <DropdownMenuCheckboxItem
-          checked={dark}
-          onCheckedChange={toggleDark}
-          className="gap-2"
-        >
-          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          <div className="flex-1">
-            <div>Modo oscuro</div>
-            <div className="text-xs text-muted-foreground">Alt + T</div>
-          </div>
-        </DropdownMenuCheckboxItem>
-
-        <DropdownMenuSeparator />
 
         {/* Accesibilidad */}
         <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
