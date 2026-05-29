@@ -22,6 +22,7 @@ import BookEdit from '@/pages/BookEdit';
 import Materials from '@/pages/Materials';
 import Statistics from '@/pages/Statistics';
 import Techniques from '@/pages/Techniques';
+import PublicGallery from '@/pages/PublicGallery';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -68,6 +69,7 @@ const AuthenticatedApp = () => {
         </Route>
       </Route>
       
+      <Route path="/gallery/:id" element={<PublicGallery />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

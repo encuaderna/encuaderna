@@ -8,6 +8,7 @@ import EmptyState from "@/components/books/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
 import DeadlineAlerts from "@/components/books/DeadlineAlerts";
 import { getDeadlineUrgency } from "@/lib/deadlineUtils";
+import PortfolioPDFGenerator from "@/components/books/PortfolioPDFGenerator";
 
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -28,19 +29,22 @@ export default function Home() {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-1">
-        <div className="flex items-center gap-2">
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
-            Mis libros encuadernados
-          </h1>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
-            <Lock className="h-3.5 w-3.5" />
-            Privado
+      <div className="flex items-start justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
+              Mis libros encuadernados
+            </h1>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
+              <Lock className="h-3.5 w-3.5" />
+              Privado
+            </div>
           </div>
+          <p className="text-muted-foreground text-sm">
+            Tu registro de proyectos artesanales — solo visible para ti
+          </p>
         </div>
-        <p className="text-muted-foreground text-sm">
-          Tu registro de proyectos artesanales — solo visible para ti
-        </p>
+        {books.length > 0 && <PortfolioPDFGenerator books={books} />}
       </div>
 
       {!isLoading && books.some((b) => getDeadlineUrgency(b)) && (
