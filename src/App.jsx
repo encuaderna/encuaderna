@@ -21,6 +21,7 @@ import BookDetail from '@/pages/BookDetail';
 import BookEdit from '@/pages/BookEdit';
 import Materials from '@/pages/Materials';
 import Statistics from '@/pages/Statistics';
+import Dashboard from '@/pages/Dashboard';
 import Techniques from '@/pages/Techniques';
 import PublicGallery from '@/pages/PublicGallery';
 
@@ -58,10 +59,11 @@ const AuthenticatedApp = () => {
       <Route path="/reset-password" element={<ResetPassword />} />
       
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/statistics" element={<Statistics />} />
-          <Route path="/books/new" element={<BookForm />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/statistics" element={<Statistics />} />
+        <Route path="/books/new" element={<BookForm />} />
           <Route path="/books/:id" element={<BookDetail />} />
           <Route path="/books/:id/edit" element={<BookEdit />} />
           <Route path="/materials" element={<Materials />} />
