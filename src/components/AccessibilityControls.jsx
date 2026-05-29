@@ -1,19 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
+  DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuLabel,
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
-import { Accessibility, Type, Focus, Eye, Zap } from "lucide-react";
+import { Accessibility, Type, Focus, Eye, Moon, Sun } from "lucide-react";
 import useAppPreferences from "@/hooks/useAppPreferences";
 
 export default function AccessibilityControls() {
   const { prefs, toggle, update } = useAppPreferences();
   const { dyslexicFont, focusMode, highContrast, textScale } = prefs;
+
+  const [dark, setDark] = useState(() =>
+    typeof window !== "undefined" && document.documentElement.classList.contains("dark")
+  );
+
+  const toggleDark = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+  };
 
   // Register keyboard shortcuts
   useEffect(() => {
@@ -43,18 +54,45 @@ export default function AccessibilityControls() {
         e.preventDefault();
         update("textScale", Math.max(textScale - 0.1, 0.8));
       }
+      // Alt + T: Toggle dark mode
+      if (e.altKey && e.key.toLowerCase() === "t") {
+        e.preventDefault();
+        toggleDark();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggle, update, textScale]);
+  }, [toggle, update, textScale, dark]);
 
   return (
     <DropdownMenu>
-      <Button variant="outline" size="icon" className="rounded-full" aria-label="Controles de accesibilidad">
-        <Accessibility className="h-4 w-4" />
-      </Button>
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="icon" className="rounded-full" aria-label="Controles de accesibilidad">
+          <Accessibility className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+
+        {/* Modo oscuro */}
+        <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
+          APARIENCIA
+        </DropdownMenuLabel>
+        <DropdownMenuCheckboxItem
+          checked={dark}
+          onCheckedChange={toggleDark}
+          className="gap-2"
+        >
+          {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          <div className="flex-1">
+            <div>Modo oscuro</div>
+            <div className="text-xs text-muted-foreground">Alt + T</div>
+          </div>
+        </DropdownMenuCheckboxItem>
+
+        <DropdownMenuSeparator />
+
+        {/* Accesibilidad */}
         <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
           ACCESIBILIDAD
         </DropdownMenuLabel>
@@ -97,25 +135,24 @@ export default function AccessibilityControls() {
 
         <DropdownMenuSeparator />
 
+        {/* Escala de texto */}
         <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
           ESCALA DE TEXTO
         </DropdownMenuLabel>
 
-        <div className="px-2 py-2 space-y-2">
+        <div className="px-2 py-2">
           <div className="flex items-center justify-between gap-2">
             <button
               onClick={() => update("textScale", Math.max(textScale - 0.1, 0.8))}
-              className="px-2 py-1 rounded text-sm hover:bg-muted transition-colors"
+              className="w-8 h-8 rounded flex items-center justify-center text-sm font-bold hover:bg-muted transition-colors"
               aria-label="Disminuir tamaño de texto (Alt + -)"
             >
               A−
             </button>
-            <div className="flex-1 text-center">
-              <span className="text-sm font-medium">{(textScale * 100).toFixed(0)}%</span>
-            </div>
+            <span className="text-sm font-medium tabular-nums">{(textScale * 100).toFixed(0)}%</span>
             <button
               onClick={() => update("textScale", Math.min(textScale + 0.1, 1.5))}
-              className="px-2 py-1 rounded text-sm hover:bg-muted transition-colors"
+              className="w-8 h-8 rounded flex items-center justify-center text-sm font-bold hover:bg-muted transition-colors"
               aria-label="Aumentar tamaño de texto (Alt + =)"
             >
               A+
