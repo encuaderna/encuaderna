@@ -43,7 +43,7 @@ export default function Welcome() {
         {/* Header */}
         <div className="text-center space-y-3">
           <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight">
-            Bienvenido al Cuaderno del Encuadernador
+            Te damos la bienvenida a la bitácora de encuadernación
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
             Hemos diseñado esta herramienta pensando en tu comodidad y accesibilidad. Descubre nuestras características inclusivas:
