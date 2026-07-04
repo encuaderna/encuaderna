@@ -337,10 +337,10 @@ function PDFContent({ book }) {
                     {item.quantity_used} {item.unit}
                   </td>
                   <td style={{ padding: "0.75rem", textAlign: "right" }}>
-                    ${item.unit_cost.toFixed(2)}
+                    ${(item.unit_cost ?? 0).toFixed(2)}
                   </td>
                   <td style={{ padding: "0.75rem", textAlign: "right", fontWeight: "600" }}>
-                    ${item.total_cost.toFixed(2)}
+                    ${(item.total_cost ?? 0).toFixed(2)}
                   </td>
                 </tr>
               ))}
@@ -509,23 +509,23 @@ export default function PDFGenerator({ book }) {
   const handleGeneratePDF = async () => {
     setGenerating(true);
     try {
-      const element = document.getElementById("pdf-content-temp");
-      if (!element) {
-        const tempDiv = document.createElement("div");
-        tempDiv.id = "pdf-content-temp";
-        tempDiv.style.position = "fixed";
-        tempDiv.style.left = "-9999px";
-        tempDiv.style.top = "-9999px";
-        tempDiv.innerHTML = document.getElementById("pdf-render").innerHTML;
-        document.body.appendChild(tempDiv);
+      const renderEl = document.getElementById("pdf-render");
+      if (renderEl) {
+        renderEl.style.display = "block";
+        renderEl.style.position = "fixed";
+        renderEl.style.left = "-9999px";
+        renderEl.style.top = "0";
 
-        const canvas = await html2canvas(tempDiv, {
+        const canvas = await html2canvas(renderEl, {
           scale: 2,
           useCORS: true,
           backgroundColor: "#ffffff",
         });
 
-        document.body.removeChild(tempDiv);
+        renderEl.style.display = "none";
+        renderEl.style.position = "";
+        renderEl.style.left = "";
+        renderEl.style.top = "";
 
         const pdf = new jsPDF({
           orientation: "portrait",

@@ -29,11 +29,11 @@ export default function MaterialsDisplay({ materials, totalCost }) {
                 {typeIcons[item.material_type]} {item.material_name}
               </p>
               <p className="text-xs text-muted-foreground">
-                {item.quantity_used} {item.unit} × ${item.unit_cost.toFixed(2)}
+                {item.quantity_used} {item.unit} × ${(item.unit_cost ?? 0).toFixed(2)}
               </p>
             </div>
             <Badge variant="secondary" className="font-mono">
-              ${item.total_cost.toFixed(2)}
+              ${(item.total_cost ?? 0).toFixed(2)}
             </Badge>
           </div>
         ))}
