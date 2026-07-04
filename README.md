@@ -1,39 +1,26 @@
-**Welcome to your Base44 project** 
+# Encuaderna
 
-**About**
+**Bitacora y registro tecnico para encuadernacion artesanal** — lleva el control de tus proyectos, materiales y tecnicas en un solo lugar.
 
-View and Edit  your app on [Base44.com](http://Base44.com) 
+## Que hace esta app
 
-This project contains everything you need to run your app locally.
+- Registra tus proyectos de encuadernacion con todos sus detalles
+- Guarda tecnicas, materiales y medidas para cada libro
+- Organiza tu historial artesanal de forma simple y visual
+- Incluye opciones de accesibilidad: fuente para dislexia, alto contraste, atajos de teclado
 
-**Edit the code in your local development environment**
+## Como usarla
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
+Haz clic en el siguiente enlace y empieza directamente en el navegador, sin instalar nada:
 
-**Prerequisites:** 
+**Abrir app:** https://bind-calm-create.base44.app
 
-1. Clone the repository using the project's Git URL 
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
+## Ver todas las apps
 
-```
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
+Este repositorio es parte del proyecto **Encuaderna Apps**, una coleccion de herramientas para aficionadas a la encuadernacion artesanal.
 
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
-```
+**Portal de acceso a todas las apps:** https://encuaderna.github.io/encuaderna-apps/
 
-Run the app: `npm run dev`
+---
 
-**Publish your changes**
-
-Open [Base44.com](http://Base44.com) and click on Publish.
-
-**Docs & Support**
-
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
-
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+*Hecho con entusiasmo por **Artesana Dominguera** — Aficionada a las manualidades con mas entusiasmo que talento.*
