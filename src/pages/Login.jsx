@@ -1,10 +1,10 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
+import { LogIn, Mail, Lock, Loader2, ShieldAlert } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 
@@ -13,6 +13,8 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const location = useLocation();
+  const fromProtected = location.state?.fromProtected || false;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,6 +39,17 @@ export default function Login() {
       icon={LogIn}
       title="Welcome back"
       subtitle="Log in to your account"
+      banner={fromProtected ? (
+        <div className="mb-4 p-3 rounded-lg bg-primary/10 border border-primary/20 text-sm flex items-start gap-2.5">
+          <ShieldAlert className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+          <span>
+            🔒 Inicia sesión para acceder a tu bitácora.{" "}
+            <Link to="/register" className="text-primary font-medium hover:underline">
+              ¿No tienes cuenta? Regístrate gratis
+            </Link>
+          </span>
+        </div>
+      ) : null}
       footer={
         <>
           Don't have an account?{" "}

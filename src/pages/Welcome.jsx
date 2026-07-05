@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Eye, Type, Focus, Zap, Accessibility } from "lucide-react";
+import { Eye, Type, Focus, Zap, Accessibility, Play, UserPlus } from "lucide-react";
 import useAppPreferences from "@/hooks/useAppPreferences";
 
 export default function Welcome() {
@@ -78,17 +79,34 @@ export default function Welcome() {
         </div>
 
         {/* CTA */}
-        <div className="space-y-3 pt-6">
+        <div className="space-y-4 pt-6">
           <p className="text-sm text-muted-foreground text-center">
             Puedes cambiar estas preferencias en cualquier momento desde el encabezado de la aplicación.
           </p>
-          <Button
-            onClick={handleStart}
-            size="lg"
-            className="w-full sm:w-auto mx-auto block"
-          >
-            Empezar
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button
+              onClick={handleStart}
+              size="lg"
+            >
+              Empezar
+            </Button>
+            <Link to="/demo">
+              <Button
+                variant="outline"
+                size="lg"
+                className="gap-2 w-full sm:w-auto"
+              >
+                <Play className="h-4 w-4" />
+                Ver demo
+              </Button>
+            </Link>
+          </div>
+          <p className="text-center text-sm text-muted-foreground">
+            ¿No tienes cuenta?{" "}
+            <Link to="/register" className="text-primary font-medium hover:underline">
+              Regístrate gratis
+            </Link>
+          </p>
         </div>
       </div>
     </div>

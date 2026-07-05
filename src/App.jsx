@@ -13,6 +13,8 @@ import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import Welcome from '@/pages/Welcome';
+import DemoView from '@/pages/DemoView';
+import Onboarding from '@/pages/Onboarding';
 
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
@@ -57,8 +59,10 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/demo" element={<DemoView />} />
+      <Route path="/onboarding" element={<Onboarding />} />
       
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" state={{ fromProtected: true }} replace />} />}>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />

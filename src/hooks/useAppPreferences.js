@@ -8,6 +8,7 @@ const DEFAULT_PREFS = {
   highContrast: false,
   textScale: 1,
   welcomeShown: false,
+  onboardingShown: false,
 };
 
 export default function useAppPreferences() {
