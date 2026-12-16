@@ -3,9 +3,9 @@ import { ExternalLink } from "lucide-react";
 
 export default function AppFooter() {
   const apps = [
-    { name: "ImpoSimple", url: "https://print-masked-flow-pro.base44.app" },
+    { name: "ImpoSimple", url: "https://encuaderna.github.io/imposimple/" },
     { name: "Encuadernación Artesanal", url: "https://bind-craft-calm.base44.app" },
-    { name: "CajaLibro Fácil", url: "https://box-craft-logic.base44.app" },
+    { name: "CajaLibro Fácil", url: "https://encuaderna.github.io/cajalibro-facil/" },
     { name: "EncuaTaller", url: "https://bind-build-lab.base44.app" },
   ];
 
